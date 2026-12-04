@@ -123,12 +123,24 @@ class _HomeTab extends StatelessWidget {
               children: [
                 const SizedBox(width: 48),
                 Expanded(
-                  child: Center(
-                    child: Image.asset(
-                      'assets/images/LOGOORTHOQ.png',
-                      height: 75,
-                      fit: BoxFit.contain,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        'assets/images/LOGOORTHOQ.png',
+                        height: 75,
+                        fit: BoxFit.contain,
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text('R', style: OrthoqTypography.titleMedium()),
+                          const SizedBox(width: 16),
+                          Text('P', style: OrthoqTypography.titleMedium()),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
                 GestureDetector(
