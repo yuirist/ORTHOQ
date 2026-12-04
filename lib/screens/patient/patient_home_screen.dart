@@ -122,13 +122,9 @@ class _HomeTab extends StatelessWidget {
             child: Row(
               children: [
                 const SizedBox(width: 48),
-                Expanded(
+                const Expanded(
                   child: Center(
-                    child: Image.asset(
-                      'assets/images/LOGOORTHOQ.png',
-                      height: 75,
-                      fit: BoxFit.contain,
-                    ),
+                    child: _HomeLogo(),
                   ),
                 ),
                 GestureDetector(
@@ -309,6 +305,53 @@ class _HomeTab extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Square logo asset is mostly transparent padding. Crop to the wordmark
+/// so the letters, including R, fill the home header.
+class _HomeLogo extends StatelessWidget {
+  const _HomeLogo();
+
+  static const double _imageSize = 607;
+  static const double _markLeft = 70;
+  static const double _markTop = 219;
+  static const double _markWidth = 466;
+  static const double _markHeight = 134;
+  static const double _displayHeight = 44;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: _displayHeight,
+      width: _displayHeight * _markWidth / _markHeight,
+      child: ClipRect(
+        child: FittedBox(
+          fit: BoxFit.fill,
+          child: SizedBox(
+            width: _markWidth,
+            height: _markHeight,
+            child: OverflowBox(
+              alignment: Alignment.topLeft,
+              minWidth: _imageSize,
+              maxWidth: _imageSize,
+              minHeight: _imageSize,
+              maxHeight: _imageSize,
+              child: Transform.translate(
+                offset: const Offset(-_markLeft, -_markTop),
+                child: Image.asset(
+                  'assets/images/LOGOORTHOQ.png',
+                  width: _imageSize,
+                  height: _imageSize,
+                  fit: BoxFit.fill,
+                  filterQuality: FilterQuality.high,
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
